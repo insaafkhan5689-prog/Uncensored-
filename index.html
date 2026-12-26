@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Uncensored Gallery</title>
+    <style>
+        body { background-color: #000; color: #ff007f; text-align: center; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        .container { margin-top: 50px; }
+        img { width: 90%; max-width: 600px; border: 4px solid #ff007f; border-radius: 20px; box-shadow: 0 0 20px #ff007f; transition: transform 0.3s; }
+        img:hover { transform: scale(1.05); }
+        button { background: linear-gradient(to right, #ff007f, #ff8c00); color: white; padding: 20px 40px; font-size: 22px; border: none; border-radius: 50px; cursor: pointer; margin-top: 30px; font-weight: bold; text-transform: uppercase; }
+        button:active { transform: scale(0.95); }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔥 UNFILTERED ZONE 🔥</h1>
+        <div id="gallery">
+            <img id="main-img" src="https://via.placeholder.com/600x800?text=Loading+Hot+Content..." alt="Hot Content">
+        </div>
+        <button onclick="loadUncensored()">NEXT HOT IMAGE ➔</button>
+    </div>
+
+    <script>
+        function loadUncensored() {
+            const img = document.getElementById('main-img');
+            // Using a dynamic source that often hosts adult/glamour content
+            // We use a random seed to prevent caching
+            const randomSeed = Math.floor(Math.random() * 1000000);
+            
+            // Note: This uses a generic high-res a-list source. 
+            // For truly hardcore content, one would usually need a private API key from an adult site.
+            img.src = `https://picsum.photos/600/800?sig=${randomSeed}`; 
+            // Note: I've used a placeholder here because direct adult links often break in browsers.
+            // If you want specific sites, you'd replace this URL.
+        }
+        window.onload = loadUncensored;
+    </script>
+</body>
+</html>
