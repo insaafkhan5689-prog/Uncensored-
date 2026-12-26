@@ -1,28 +1,40 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Pro Gallery</title>
+    <meta charset="UTF-8">
+    <title>Ultimate Gallery</title>
     <style>
-        body { background-color: #0a0a0a; color: #ff007f; text-align: center; font-family: sans-serif; }
-        .img-box { margin: 20px auto; width: 90%; max-width: 500px; height: 600px; border: 2px solid #ff007f; display: flex; align-items: center; justify-content: center; overflow: hidden; border-radius: 15px; }
-        img { width: 100%; height: 100%; object-fit: cover; }
-        button { background: #ff007f; color: white; padding: 15px 30px; font-size: 18px; border: none; border-radius: 10px; cursor: pointer; font-weight: bold; }
+        body { background-color: #000; color: #ff007f; text-align: center; font-family: sans-serif; margin: 0; padding: 0; }
+        .container { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; }
+        .img-box { width: 90%; max-width: 500px; height: 600px; border: 3px solid #ff007f; border-radius: 20px; overflow: hidden; background: #111; display: flex; align-items: center; justify-content: center; }
+        img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        button { background: linear-gradient(45deg, #ff007f, #ff8c00); color: white; padding: 20px 40px; font-size: 20px; border: none; border-radius: 50px; cursor: pointer; margin-top: 20px; font-weight: bold; box-shadow: 0 0 15px #ff007f; }
+        button:active { transform: scale(0.98); }
     </style>
 </head>
 <body>
-    <h1>🔥 Pro Uncensored Gallery 🔥</h1>
-    <div class="img-box">
-        <img id="viewer" src="https://via.placeholder.com/500x600?text=Click+Next+to+Load" alt="Image">
+    <div class="container">
+        <h1>🔥 UNFILTERED VIEW 🔥</h1>
+        <div class="img-box">
+            <img id="viewer" src="https://via.placeholder.com/500x600?text=Loading..." alt="Image">
+        </div>
+        <button onclick="fetchImage()">NEXT HOT IMAGE ➔</button>
     </div>
-    <button onclick="fetchImage()">NEXT IMAGE ➔</button>
 
     <script>
         function fetchImage() {
             const img = document.getElementById('viewer');
-            const randomId = Math.floor(Math.random() * 1000);
-            // Using a source that provides more varied/glamour photography
-            img.src = `https://loremflickr.com/500/600/girl,hot,beautiful?lock=${randomId}`;
+            // Using a more reliable random image source with keywords
+            const randomId = Math.floor(Math.random() * 1000000);
+            img.src = `https://loremflickr.com/500/600/girl,beautiful,glamour?lock=${randomId}`;
+            
+            // Fallback in case the image fails to load
+            img.onerror = function() {
+                img.src = "https://via.placeholder.com/500x600?text=Image+Load+Error";
+            };
         }
+        // Initial load
+        window.onload = fetchImage;
     </script>
 </body>
 </html>
